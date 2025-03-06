@@ -3,15 +3,19 @@ import Prism from 'prismjs';
 import 'prismjs/themes/prism.css';
 import 'prismjs/components/prism-clike';
 import 'prismjs/components/prism-javascript';
-import { marked } from 'marked'
+import { useRemark } from 'react-remark';
 import './App.css'
+import './markdown-styles.css'
 
 function ContentPage({ isCode, language, title, content }) {
   const contentRef = React.useRef(null);
+  const [markdownContent, setMarkdownContent] = useRemark()
 
   React.useEffect(() => {
     if (content && contentRef.current && isCode) {
       Prism.highlightElement(contentRef.current)
+    } else {
+      setMarkdownContent(content)
     }
   }, [content, isCode, language])
 
@@ -21,7 +25,8 @@ function ContentPage({ isCode, language, title, content }) {
           {content}
         </code>
       </pre>
-    : <div dangerouslySetInnerHTML={{ __html: marked(content) }} />
+    // : <div dangerouslySetInnerHTML={{ __html: remark().use(remarkHtml).processSync(content).toString() }} />
+    : <div>{markdownContent}</div>
 
   return (
     <div className="flex-1 px-6 py-24 sm:py-32 lg:px-8 bg-red-50">
@@ -38,8 +43,8 @@ function ContentPage({ isCode, language, title, content }) {
             </div>
           ) : (
             <div>
-              <h1 className="mt-2 text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">
-                {title}
+              <h1 className="text-base/7 font-semibold text-green-600">
+                Notes:
               </h1>
             </div>
           )}
@@ -89,7 +94,6 @@ function App() {
           >
           </ContentPage>
           <ContentPage
-            title='Notes'
             content={content.md?.content}
             isCode={false}
           >
