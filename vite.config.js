@@ -17,4 +17,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  test: {
+    includeSource: ['src/**/*.{js}'],
+  },
 })
