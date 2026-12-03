@@ -34,12 +34,3 @@ Work through these small milestones in order—each one teaches a core modern Re
    - Add a search input in the sidebar to filter challenges by title or whether an AI comparison / benchmark exists.
 6. **Milestone 6 — 2-Way Progress Sync with `zdocs05` (Custom Hook `useChecklistSync`)**
    - Fetch `/state?page=/docs/learn/hackerrank` from your existing Cloudflare Worker (`https://zdocs05-checklist-sync.zako05.workers.dev`) to show a ✓ badge next to completed challenges!
-
-## Renaming the Remote GitHub Repo
-
-1. On GitHub, open **Settings → Repository name** and rename `react-app-algorithm` → `hkr-algorithms`.
-2. Update your local Git remote:
-   ```bash
-   git remote set-url origin git@github.com:zako05/hkr-algorithms.git
-   ```
-3. Enable **Settings → Pages → Source: GitHub Actions**.
